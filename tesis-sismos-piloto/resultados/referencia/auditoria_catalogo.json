@@ -1,0 +1,12 @@
+{
+  "raw_records": 104,
+  "unique_parseable_events": 104,
+  "filtered_earthquakes": 35,
+  "duplicate_ids_removed": [],
+  "unusable_events": [],
+  "exclusions": {
+    "tipo_no_terremoto": 12,
+    "magnitud_inferior": 52,
+    "fuera_region": 5
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "windows": 1440,
+  "shape": [
+    1440,
+    3,
+    2400
+  ],
+  "dtype": "int32",
+  "sample_bytes": 41472000,
+  "labels_independently_recounted": 4320,
+  "checks": [
+    "tamaños",
+    "orden",
+    "IDs únicos",
+    "intervalos semiabiertos",
+    "índices",
+    "L por fs",
+    "cobertura",
+    "conteos por predicado",
+    "monotonía"
+  ],
+  "samples_compared_to_originals": 10368000,
+  "npy_file_bytes": 41472128,
+  "npy_sha256": "adda79dd3489aac726488d1c89911bc61708be68a291c33067e8c356f422ddb0"
+}

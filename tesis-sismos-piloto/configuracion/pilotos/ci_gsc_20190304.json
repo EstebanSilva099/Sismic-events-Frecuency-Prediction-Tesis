@@ -1,0 +1,29 @@
+{
+  "pilot_id": "CI_GSC_20190304",
+  "provisional": true,
+  "network": "CI",
+  "station": "GSC",
+  "location": "",
+  "channels": ["BHE", "BHN", "BHZ"],
+  "signal_start_utc": "2019-03-04T00:00:00Z",
+  "signal_end_exclusive_utc": "2019-03-05T00:00:00Z",
+  "region": {
+    "name": "Sur de California, caja provisional",
+    "min_latitude": 32.0,
+    "max_latitude": 37.0,
+    "min_longitude": -121.0,
+    "max_longitude": -114.0
+  },
+  "minimum_magnitude": 1.0,
+  "event_type": "earthquake",
+  "window_seconds": 60,
+  "stride_seconds": 60,
+  "future_hours": [1, 6, 24],
+  "raw_dir": "datos/originales/piloto_20190304",
+  "dataset_dir": "datos/procesados/piloto_20190304",
+  "output_dir": "resultados/piloto_20190304",
+  "maximum_download_bytes": 500000000,
+  "sample_alignment_tolerance": 0.0001,
+  "processing": "Cuentas digitales originales: sin filtro, normalización, detrend, remuestreo ni deconvolución.",
+  "rationale": "Un día histórico ordinario, verificado en SCEDC; tres canales BH a 40 Hz según disponibilidad (la lectura decide fs). La caja contiene la estación GSC y parte amplia del sur de California. M >= 1.0 sirve para probar conteos; NO es una estimación de magnitud de completitud. Estos parámetros no representan todavía el diseño definitivo de la tesis."
+}

@@ -1,0 +1,35 @@
+{
+  "checked_utc": "2026-09-28T02:10:12.137208+00:00",
+  "passed": true,
+  "scope": "Copia independiente para revision del tutor; comprobacion con originales locales copiados en una carpeta temporal.",
+  "python": "3.12.6",
+  "unit_tests": {
+    "run": 17,
+    "failures": 0,
+    "errors": 0
+  },
+  "source_code_files_identical_to_working_project": 7,
+  "local_markdown_links_checked": 24,
+  "script_help_commands_passed": [
+    "descargar.py",
+    "procesar.py"
+  ],
+  "original_files_sha256_checked": 12,
+  "full_processing_passed": true,
+  "samples_compared_to_originals": 10368000,
+  "labels_independently_recounted": 4320,
+  "validation_matches_reference": true,
+  "regenerated_artifacts_match_original_sha256": {
+    "muestras.npy": "adda79dd3489aac726488d1c89911bc61708be68a291c33067e8c356f422ddb0",
+    "ventanas.csv": "f0dc9c18161e19927f251b6ac3074081df9d0dcc9cd4602f52a84a0e39d5c2c4",
+    "catalogo_normalizado.csv": "623744d4bc3a6c2f92c3603bc25cb0bcab4b24789ce0461bae5fb32b64b9c5c4",
+    "terremotos_filtrados.csv": "3a337b14f4022a3c70a8dc5c024970471e2610e3ae90471506846912b7d8a1dd",
+    "descartes.csv": "ec2fb863c40e698fb87a1e15a00f7362a362fe5a1c576c877a33d5e8480e504f"
+  },
+  "gitignore_checked": true,
+  "limits": [
+    "Se reutilizo el entorno Python existente; no se instalo un entorno nuevo.",
+    "No se repitieron las descargas de red.",
+    "Las pruebas verifican preparacion de datos, no capacidad predictiva."
+  ]
+}
