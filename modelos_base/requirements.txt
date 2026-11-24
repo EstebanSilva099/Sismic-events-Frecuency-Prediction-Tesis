@@ -1,0 +1,6 @@
+# Dependencias del repositorio y modelos base. Ejecutar desde la raíz.
+-r ../requirements.txt
+scikit-learn==1.9.1
+statsmodels==0.15.0
+torch==2.14.1
+joblib==1.6.0

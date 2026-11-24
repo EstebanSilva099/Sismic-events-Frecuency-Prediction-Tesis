@@ -1,0 +1,2 @@
+# Entorno del compacto, ampliacion y referencias; no incluye SeisLM externo.
+-r ampliacion/requirements.txt

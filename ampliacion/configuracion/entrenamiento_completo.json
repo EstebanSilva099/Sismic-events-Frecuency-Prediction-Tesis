@@ -1,0 +1,9 @@
+{
+  "extends": "ampliacion/configuracion/entrenamiento_rapido.json",
+  "folds": ["febrero_inicial", "febrero_final", "marzo_inicial"],
+  "seeds": [20261109, 20261110, 20261111],
+  "train_stride_minutes": 5,
+  "pretraining": {"epochs": 10},
+  "finetuning": {"epochs": 30, "patience": 6},
+  "interpretation": "Evaluacion con tres origenes cronologicos y tres semillas, sin usar el test para seleccion. Los folds comparten historia de entrenamiento y no son replicas independientes."
+}

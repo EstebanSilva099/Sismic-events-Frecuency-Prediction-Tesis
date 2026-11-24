@@ -1,0 +1,52 @@
+{
+  "dataset_dir": "../datos/procesados/baseline_20190304",
+  "source_manifest": "../datos/originales/piloto_20190304/fuentes.json",
+  "data_validation": "../resultados/baseline_datos_20190304/validacion.json",
+  "horizons_hours": [1, 6, 24],
+  "split_fractions": [0.3333333333333333, 0.6666666666666666],
+  "purge_mode": "per_horizon",
+  "minimum_windows_per_split": 60,
+  "evaluate_test": false,
+  "evaluation_status": "desarrollo_piloto_solo_validacion_no_generalizacion",
+  "seed": 20261019,
+  "target_rate_hz": 100,
+  "matched_lstm": true,
+  "lstm_hidden_size": 16,
+  "model": {
+    "channels": 3,
+    "dim": 64,
+    "heads": 4,
+    "layers": 2,
+    "feedforward": 128,
+    "dropout": 0.1,
+    "conv_kernels": [10, 5, 2],
+    "conv_strides": [10, 5, 2],
+    "position_kernel": 7,
+    "codebook_groups": 2,
+    "codebook_entries": 32,
+    "gumbel_temperature": 1.0
+  },
+  "pretraining": {
+    "epochs": 3,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "mask_probability": 0.5,
+    "mask_span": 3,
+    "negatives": 20,
+    "temperature": 0.1,
+    "diversity_weight": 0.1,
+    "gradient_clip": 1.0,
+    "threads": 2
+  },
+  "finetuning": {
+    "epochs": 8,
+    "patience": 3,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "min_delta": 0.000001,
+    "threads": 2
+  }
+}
