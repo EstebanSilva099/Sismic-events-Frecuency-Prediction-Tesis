@@ -1,3 +1,0 @@
--r ../transformer/requirements.txt
-# La variante CUDA opcional se instala en .gpu/ mediante INSTALAR_GPU.ps1.
-# El entorno historico CPU permanece disponible. Cada corrida registra sus versiones.

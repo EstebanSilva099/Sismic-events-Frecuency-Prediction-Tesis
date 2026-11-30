@@ -1,2 +1,0 @@
-# Se reutiliza el mismo entorno de los modelos base.
--r ../modelos_base/requirements.txt

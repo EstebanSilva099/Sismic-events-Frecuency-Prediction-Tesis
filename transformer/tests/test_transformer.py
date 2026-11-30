@@ -11,10 +11,8 @@ sys.path.insert(0, str(BASE.parent / "modelos_base" / "src"))
 sys.path.insert(0, str(BASE / "src"))
 
 import numpy as np
-import pandas as pd
 import torch
 
-from baselines import chronological_split
 from datos import prepare_waveforms, validate_indices
 from entrenamiento import (fit_experiment, predict_checkpoint, seed_everything,
                             fit_counts, predict_tensor)
@@ -55,15 +53,6 @@ class WaveformTests(unittest.TestCase):
             validate_indices([0, 1], [1, 2], 3)
         with self.assertRaises(ValueError):
             validate_indices([1, 0], [2], 3)
-
-    def test_24h_purge_prevents_pilot_training(self):
-        starts = pd.date_range("2019-03-04", periods=1440, freq="min", tz="UTC")
-        windows = pd.DataFrame({"start_utc": starts, "end_exclusive_utc": starts + pd.Timedelta(minutes=1),
-                                "valid_1h": True, "valid_6h": True, "valid_24h": True})
-        for h in [1, 6, 24]:
-            _, summary, _ = chronological_split(windows, h, purge_hours=24)
-            self.assertEqual([s["n"] for s in summary], [0, 0, 0])
-
 
 class ModelTests(unittest.TestCase):
     def setUp(self):

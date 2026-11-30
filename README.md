@@ -1,71 +1,67 @@
-# Pronostico de conteos sismicos
+# Pronóstico de conteos sísmicos desde señales continuas
 
-Codigo de preparacion de senales SCEDC, modelos base, Transformer compacto,
-aprendizaje autosupervisado y experimentos de transferencia SeisLM.
-Esta carpeta contiene implementacion, pruebas, configuraciones y dependencias.
+Repositorio reproducible del manuscrito *Self-Supervised Learning and Transformer Architectures for Seismic Event-Count Forecasting from Raw Waveform Windows*. La comparación experimental es entre el **Transformer compacto con preentrenamiento autosupervisado** y el **LSTM comparable**. Ambos reciben la misma ventana de 60 segundos de CI.GSC y estiman conteos regionales a 1, 6 y 24 horas.
 
-## Instalacion
+## Comprobar el paper sin descargar señales
 
-Ejecutar desde esta carpeta con Python 3.12:
+Desde la raíz del repositorio, con Python 3.12:
 
-```powershell
+~~~powershell
 py -3.12 -m venv .venv
-& './.venv/Scripts/python.exe' -m pip install -r requirements-entrenamiento.txt
-& './.venv/Scripts/python.exe' scripts/comprobar_proyecto.py
-```
+$pythonTesis = './.venv/Scripts/python.exe'
+& $pythonTesis -m pip install -r requirements-entrenamiento.txt
+& $pythonTesis paper/verificar.py
+& $pythonTesis paper/figuras.py
+~~~
 
-En Linux/macOS usar `python3.12 -m venv .venv` y `.venv/bin/python`.
-Las pruebas sinteticas no descargan datos ni ejecutan el test sismologico.
+En Linux/macOS, usar `python3.12 -m venv .venv` y `.venv/bin/python`. El verificador recalcula las tablas desde las predicciones y los conteos archivados y comprueba los pesos por SHA-256. Con `paper/verificar.py --manuscrito RUTA_A_MAIN_TEX` también se coteja la versión exacta del LaTeX local. El comando de figuras genera las cinco figuras vectoriales en `resultados/paper/`, además de las tablas CSV. Las curvas muestran la predicción media de las tres semillas por origen y conservan los huecos. Las métricas se calculan sobre cada semilla antes de promediarlas.
 
-## Datos y entrenamiento
+## Del manuscrito al código
 
-```powershell
-& './.venv/Scripts/python.exe' ampliacion/preparar_datos.py
-& './.venv/Scripts/python.exe' ampliacion/entrenar.py --config ampliacion/configuracion/entrenamiento_completo.json --run nueva_corrida
-```
+| Parte del manuscrito | Implementación |
+|---|---|
+| Base pública, integridad de muestras, catálogo, metadatos y etiquetas futuras `[t,t+h)` | `ampliacion/preparar_datos.py`, `ampliacion/src/{adquisicion,construccion}.py`, `src/sismos/procesamiento.py`, `paper/auditar_bases.py` |
+| Folds D1–D3, purga de 24 h y mallas de 5 min para entrenamiento y 10 min para evaluación | `ampliacion/configuracion/datos_2019q1.json`, `ampliacion/src/protocolo.py` |
+| Remuestreo polifásico de 40 a 100 Hz y estandarización por canal y ventana | `transformer/src/datos.py`, `ampliacion/src/almacen.py` |
+| Tokenización convolucional, convolución posicional, atención, máscara, cuantizador y pérdida contrastiva | `transformer/src/modelo.py` |
+| Cabezal Softplus, pérdida Poisson, AdamW, parada temprana y selección por MAE de validación | `transformer/src/modelo.py`, `ampliacion/src/{ajuste,experimento}.py`, `ampliacion/configuracion/entrenamiento_completo.json` |
+| LSTM comparable de 16 unidades y parches de un segundo de 300 valores | `modelos_base/src/recurrentes.py`, `ampliacion/src/ajuste.py` |
+| Test enero 2025 con 4.166 orígenes comunes, congelación e inferencia sin ajuste | `ampliacion/configuracion/datos_test_202501.json`, `paper/inferir_2025.py`, `evidencia/registro_test.json` |
+| MAE por fold, MAE/RMSE/sesgo/desviancia de Poisson/R² y bootstrap circular pareado de 2 y 3 días | `ampliacion/src/evaluacion.py`, `paper/verificar.py` |
+| Workflow, cronología, entrenamiento, pronósticos y comparación de errores | `paper/figuras.py` |
+| Parámetros activos y costo de inferencia con 10 calentamientos y 50 repeticiones | `paper/benchmark.py`, `evidencia/historias_y_benchmark.json` |
 
-La preparacion de datos requiere internet y espacio para varios GB. Para una
-prueba tecnica del entrenamiento usar `entrenamiento_rapido.json`; no equivale
-al presupuesto completo. Para reanudar una corrida compatible agregar `--reanudar`.
-Los datos y salidas se generan localmente y quedan excluidos mediante `.gitignore`.
-Los originales SCEDC y los checkpoints historicos no se distribuyen.
+## Rehacer los datos, el entrenamiento y la inferencia
 
-## Estructura
+Para reconstruir la base 2019 y entrenar con las tres semillas y tres folds:
 
-- `src/sismos/`, `scripts/` y `tests/`: adquisicion, procesamiento y comprobaciones.
-- `configuracion/pilotos/`: configuraciones del piloto.
-- `modelos_base/`: referencias y pruebas.
-- `transformer/`: encoder compacto, preentrenamiento y prediccion.
-- `ampliacion/`: datos de 90 dias, particiones y entrenamiento completo.
-- `experimentos/`: contexto temporal, fusion, transferencia y evaluaciones.
+~~~powershell
+& $pythonTesis ampliacion/preparar_datos.py
+& $pythonTesis ampliacion/entrenar.py --config ampliacion/configuracion/entrenamiento_completo.json --run reproduccion_paper
+& $pythonTesis ampliacion/analisis/verificar_entrega.py --run transformer/resultados/ampliados/reproduccion_paper
+& $pythonTesis ampliacion/congelar.py --run transformer/resultados/ampliados/reproduccion_paper
+~~~
 
-Los archivos `PROTOCOLO*.md` definen experimentos y algunos se verifican por hash
-durante la ejecucion. Son entradas del procedimiento, no informes de resultados.
-Los modulos `informes*.py` forman parte del pipeline y generan salidas despues
-de ejecutar; no se incluyen esas salidas. Los comandos Python de esta guia son
-la entrada portable; algunos lanzadores PowerShell historicos conservan rutas
-del equipo original.
+Para reconstruir la base 2025 y repetir el test con los **pesos históricos incluidos**:
 
-## Transferencia opcional
+~~~powershell
+& $pythonTesis ampliacion/preparar_datos.py --config ampliacion/configuracion/datos_test_202501.json
+& $pythonTesis paper/auditar_bases.py
+& $pythonTesis paper/inferir_2025.py
+~~~
 
-`experimentos/seislm_transferencia/preparar_artefactos.py` descarga el bundle y
-wheel publicos con revision y hashes registrados. SeisLM requiere un entorno
-compatible propio; en Python 3.12 el wheel utilizado requiere NumPy menor que 2.
-Los archivos descargados, las dependencias externas y los pesos se mantienen locales.
-Los scripts de evaluacion historica requieren reconstruir sus corridas previas y
-recuperar los checkpoints coincidentes; el codigo solo no contiene esos binarios.
+Si ya existe una base procesada compatible, indicar `--dataset RUTA_A_LA_BASE`. La opción `--muestra` verifica 32 orígenes como prueba técnica. Para evaluar una reproducción desde cero, indicar `--run transformer/resultados/ampliados/reproduccion_paper --salida resultados/test_reentrenado`. El mes de 2025 ya fue examinado. Cualquier selección nueva de modelos requiere otro período reservado.
 
-## Preparar otra copia para GitHub
+La descarga de MiniSEED, StationXML y QuakeML requiere conexión a SCEDC y varios GB de espacio. La disponibilidad de la fuente y las revisiones del catálogo pueden cambiar entre descargas. El modo con pesos históricos coteja IDs, horas y etiquetas archivadas antes de medir la paridad de inferencia. El entrenamiento de referencia se ejecutó con PyTorch 2.11.0 + CUDA 12.8 en una RTX 3050 Laptop. La instalación de comprobación usa PyTorch 2.14.1. Los pesos reentrenados y tiempos pueden variar según el entorno. Ejecutar `paper/benchmark.py --device auto` para medir en tu equipo. Con `--dataset RUTA_A_LA_BASE_2019` también se verifica la ventana original del benchmark.
 
-```powershell
-python scripts/preparar_github.py --comprobar
-python scripts/preparar_github.py --destino ../otra_entrega/tesis-sismos-piloto
-```
+## Evidencia y pruebas
 
-La exportacion selecciona codigo y configuraciones sin informes, documentos,
-presentaciones, resultados, datos, pesos ni entornos. El destino debe estar vacio.
-No modifica el repositorio remoto ni agrega archivos generados al paquete.
+`evidencia/` contiene los 18 checkpoints de D3 con sus hashes, las predicciones alineadas de los tres folds y el test, el ejemplo de señal del workflow, las series de entrenamiento y de latencias y el registro previo al test. Los NPZ son arrays numéricos y cadenas. `referencia_paper.json` fija las cifras y el SHA-256 del manuscrito. `fuentes_sha256.json` conserva las identidades de los archivos de origen. Las descargas, las nuevas corridas y las figuras regeneradas quedan fuera de Git.
 
-Datos: SCEDC (2013), https://doi.org/10.7909/C3WD3xH1.
-SeisLM: Liu et al. (2024), https://arxiv.org/abs/2410.15765.
-Las dependencias y modelos externos conservan sus respectivas licencias.
+~~~powershell
+& $pythonTesis -m unittest discover -s tests
+& $pythonTesis -m unittest discover -s ampliacion/tests
+& $pythonTesis -m unittest discover -s transformer/tests
+~~~
+
+Fuentes científicas: [SCEDC](https://doi.org/10.7909/C3WD3xH1) para señales, estación y catálogo, y [Liu et al., SeisLM (2024)](https://arxiv.org/abs/2410.15765) para la formulación contrastiva que inspira el modelo compacto.

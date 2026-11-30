@@ -1,22 +1,87 @@
 {
   "data_config": "ampliacion/configuracion/datos_2019q1.json",
   "dataset_dir": "datos/procesados/CI_GSC_2019Q1",
-  "folds": ["marzo_inicial"], "seeds": [20261109], "horizons_hours": [1, 6, 24],
-  "models": ["ssl_transformer", "supervised_transformer", "lstm_reference", "lstm_matched", "persistence", "mean"],
-  "train_stride_minutes": 10, "evaluation_stride_minutes": 10,
-  "exclude_flat_windows": true, "minimum_coverage_fraction": 0.9,
-  "target_rate_hz": 100, "lstm_hidden_size": 16,
-  "device": "auto", "workers": 0, "threads": 4,
-  "model": {"channels": 3, "dim": 64, "heads": 4, "layers": 2, "feedforward": 128,
-    "dropout": 0.1, "conv_kernels": [10, 5, 2], "conv_strides": [10, 5, 2],
-    "position_kernel": 7, "codebook_groups": 2, "codebook_entries": 32, "gumbel_temperature": 1.0},
-  "pretraining": {"epochs": 3, "batch_size": 32, "learning_rate": 0.0003, "weight_decay": 0.01,
-    "mask_probability": 0.5, "mask_span": 3, "negatives": 20, "temperature": 0.1,
-    "diversity_weight": 0.1, "gradient_clip": 1.0},
-  "finetuning": {"epochs": 12, "patience": 4, "batch_size": 32, "learning_rate": 0.0003,
-    "weight_decay": 0.01, "gradient_clip": 1.0, "min_delta": 0.000001, "selection_metric": "mae"},
-  "lstm_reference": {"epochs": 20, "patience": 5, "batch_size": 32, "learning_rate": 0.001,
-    "optimizer": "Adam", "gradient_clip": 1.0, "min_delta": 0.000001, "selection_metric": "poisson"},
-  "bootstrap": {"repetitions": 500, "block_days": 3},
+  "folds": [
+    "marzo_inicial"
+  ],
+  "seeds": [
+    20261109
+  ],
+  "horizons_hours": [
+    1,
+    6,
+    24
+  ],
+  "models": [
+    "ssl_transformer",
+    "lstm_matched"
+  ],
+  "train_stride_minutes": 10,
+  "evaluation_stride_minutes": 10,
+  "exclude_flat_windows": true,
+  "minimum_coverage_fraction": 0.9,
+  "target_rate_hz": 100,
+  "lstm_hidden_size": 16,
+  "device": "auto",
+  "workers": 0,
+  "threads": 4,
+  "model": {
+    "channels": 3,
+    "dim": 64,
+    "heads": 4,
+    "layers": 2,
+    "feedforward": 128,
+    "dropout": 0.1,
+    "conv_kernels": [
+      10,
+      5,
+      2
+    ],
+    "conv_strides": [
+      10,
+      5,
+      2
+    ],
+    "position_kernel": 7,
+    "codebook_groups": 2,
+    "codebook_entries": 32,
+    "gumbel_temperature": 1.0
+  },
+  "pretraining": {
+    "epochs": 3,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "mask_probability": 0.5,
+    "mask_span": 3,
+    "negatives": 20,
+    "temperature": 0.1,
+    "diversity_weight": 0.1,
+    "gradient_clip": 1.0
+  },
+  "finetuning": {
+    "epochs": 12,
+    "patience": 4,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "min_delta": 1e-06,
+    "selection_metric": "mae"
+  },
+  "lstm_reference": {
+    "epochs": 20,
+    "patience": 5,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "gradient_clip": 1.0,
+    "min_delta": 1e-06,
+    "selection_metric": "poisson"
+  },
+  "bootstrap": {
+    "repetitions": 500,
+    "block_days": 3
+  },
   "interpretation": "Primera comparacion de desarrollo de un fold y una semilla. Usar la configuracion completa para evaluar estabilidad. Test reservado y separado."
 }
