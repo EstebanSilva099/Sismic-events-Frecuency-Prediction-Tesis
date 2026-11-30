@@ -1,2 +1,2 @@
-# Entorno del compacto, ampliacion y referencias; no incluye SeisLM externo.
--r ampliacion/requirements.txt
+-r requirements.txt
+torch==2.14.1

@@ -1,0 +1,11 @@
+# Los hashes cientificos corresponden a bytes exactos.
+# Desactivar conversiones CRLF/LF tambien en protocolos y configuraciones.
+* -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.npy binary
+*.npz binary
+*.pt binary
+*.joblib binary

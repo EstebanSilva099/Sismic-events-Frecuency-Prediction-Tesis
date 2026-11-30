@@ -1,0 +1,27 @@
+# Datos descargados, modelos reentrenados y salidas generadas.
+/datos/
+/resultados/
+/transformer/resultados/
+/tmp/
+/.venv*/
+**/__pycache__/
+**/.pytest_cache/
+**/.gpu/
+*.py[cod]
+*.log
+*.env
+*.mseed
+*.ms
+*.xml
+*.npy
+*.npz
+*.pt
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+*.zip
+
+# Evidencia mínima reproducible del artículo.
+!/evidencia/*.npz
+!/evidencia/checkpoints/*.pt

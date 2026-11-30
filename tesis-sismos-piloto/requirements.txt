@@ -1,7 +1,0 @@
-# Dependencias del piloto; entorno de referencia: Python 3.12.6.
-obspy==1.5.1
-numpy==2.5.3
-pandas==3.0.5
-matplotlib==3.11.2
-scipy==1.18.1
-requests==2.34.2

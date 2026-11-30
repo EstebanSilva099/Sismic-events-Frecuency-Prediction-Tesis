@@ -12,9 +12,10 @@ sys.path.insert(0, str(ROOT / 'transformer/src'))
 from datos import prepare_waveforms
 
 class WaveformStore:
-    def __init__(self, folder, verify_shards=False):
-        self.folder = Path(folder)
+    def __init__(self, folder, verify_shards=False, relocated=False):
+        self.folder = Path(folder).resolve()
         self.metadata = read_json(self.folder / 'dataset.json')
+        self.relocated = relocated
         require(self.metadata['format_version'] == 2, 'Formato de ampliacion desconocido')
         require(sha256(self.folder / 'ventanas.csv') == self.metadata['window_table_sha256'], 'Tabla de ventanas alterada')
         require(sha256(self.folder / 'terremotos_filtrados.csv') == self.metadata['events_sha256'], 'Catalogo alterado')
@@ -33,7 +34,13 @@ class WaveformStore:
         row = self.windows.iloc[int(index)]
         name = row.samples_path
         if name not in self.cache:
-            arr = np.load(project_path(name), mmap_mode='r', allow_pickle=False)
+            path = project_path(name)
+            if self.relocated:
+                prefix = Path(self.metadata['config']['dataset_dir'])
+                suffix = Path(name).relative_to(prefix)
+                path = (self.folder / suffix).resolve()
+                require(path.is_relative_to(self.folder), 'Shard fuera de la base indicada')
+            arr = np.load(path, mmap_mode='r', allow_pickle=False)
             require(arr.ndim == 3 and arr.shape[1:] == (3, 2400), 'Shard incompatible con la arquitectura')
             self.cache[name] = arr
         return self.cache[name][int(row.shard_index)]

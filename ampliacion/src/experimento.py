@@ -238,10 +238,14 @@ def freeze_run(output):
     value = {'created_utc':now(),'run_signature':read_json(output / 'procedencia.json')['signature'],
         'config_sha256':sha256(output / 'configuracion_utilizada.json'),
         'protocol_sha256':sha256(output / 'protocolo_datos.json'),'jobs':jobs,'final_test':protocol['final_test']}
+    if set(cfg['models']) == {'ssl_transformer','lstm_matched'}:
+        test_config = BASE / 'configuracion/datos_test_202501.json'
+        value['independent_test'] = read_json(test_config)['final_test']
+        value['independent_test_config_sha256'] = sha256(test_config)
     lock = output / 'congelado.json'
     require(not lock.exists(),'La ejecucion ya esta congelada')
     write_json(lock,value)
-    print('Ejecucion congelada. El comando evaluar_test.py aplicara todos los modelos predefinidos.',flush=True)
+    print('Ejecucion congelada. Use paper/inferir_2025.py --run para evaluar los modelos fijados.',flush=True)
 
 def evaluate_test(output, device_override=None):
     output = Path(output).resolve()

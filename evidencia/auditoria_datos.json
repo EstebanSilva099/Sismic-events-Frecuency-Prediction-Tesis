@@ -1,0 +1,24 @@
+{
+  "CI_GSC_2019Q1": {
+    "accepted_windows": 128142,
+    "expected_windows": 129600,
+    "discarded_windows": 1458,
+    "samples_verified": 922622400,
+    "labels_independently_recounted": 384426,
+    "window_table_sha256": "c95b543ccf7c983963183674b1bbea37cfc2d3f800aa236eccbbf605c79246fb",
+    "events_sha256": "8fca894c9d4758332a8e16e15992133946b4f2ee54f451f318f4ea751d9f1a5b",
+    "coverage_fraction": 0.98875,
+    "source_fingerprint": "cf58eb77b81a49348ce054bed3e77c7b6126ab8c82f97db521645e26f3a098a0"
+  },
+  "CI_GSC_TEST_202501": {
+    "accepted_windows": 44180,
+    "expected_windows": 46080,
+    "discarded_windows": 1900,
+    "samples_verified": 318096000,
+    "labels_independently_recounted": 132540,
+    "window_table_sha256": "4c89aa6eb7c6225aeba8b993a905b1a8e4bb2fa4c755ace48bcdc95f40fef6c5",
+    "events_sha256": "7444cdefc038d4a504bb40a401989408d0209eb7d62fff54d6f5fa508bca7a93",
+    "coverage_fraction": 0.9587673611111112,
+    "source_fingerprint": "47db3b1ea6f664727f5786f7c7fd4464e4369502d86a8f0657af9d6a2495bc9c"
+  }
+}
