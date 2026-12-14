@@ -38,9 +38,12 @@ Para reconstruir la base 2019 y entrenar con las tres semillas y tres folds:
 ~~~powershell
 & $pythonTesis ampliacion/preparar_datos.py
 & $pythonTesis ampliacion/entrenar.py --config ampliacion/configuracion/entrenamiento_completo.json --run reproduccion_paper
+& $pythonTesis ampliacion/analisis/revisar_distribucion.py --run transformer/resultados/ampliados/reproduccion_paper
 & $pythonTesis ampliacion/analisis/verificar_entrega.py --run transformer/resultados/ampliados/reproduccion_paper
 & $pythonTesis ampliacion/congelar.py --run transformer/resultados/ampliados/reproduccion_paper
 ~~~
+
+`revisar_distribucion.py` genera `graficas/distribucion_train_validacion.png` con las etiquetas de entrenamiento y validación. `verificar_entrega.py` comprueba esa gráfica junto con los demás artefactos de la corrida.
 
 Para reconstruir la base 2025 y repetir el test con los **pesos históricos incluidos**:
 
