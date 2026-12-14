@@ -22,7 +22,7 @@
   "historias_y_benchmark.json": "738bc5c438c9c024be6dbace8e46291e0024788558beb8183facb6db022d9c30",
   "predicciones_desarrollo.npz": "17f3c269335d9b1dd2b60ad6113fb64e7f5df7ef833ae44f357d319c10a815a5",
   "predicciones_test.npz": "7272b090263f4b8b1437c23eedf516b742a0285abc9e231c41a01ae67978f16f",
-  "referencia_paper.json": "ef1bdb82964249caab41a905da581185e42a074267a7b737c322d86c694f8c02",
+  "referencia_paper.json": "cb0e90d555beb37e19cda634efcb18724fb3c18f866cc3f3a27c9df2285ebd57",
   "registro_test.json": "d5afb20f78eafc6904f9272677d9da5c4df3251c103fcf1ffa8d3e17c71fe1a2",
   "ventana_workflow.npz": "ad4c64900ac2de01afbe85168c18c87fbd841988da4a5bffe2d197b069a4ee1d"
 }
